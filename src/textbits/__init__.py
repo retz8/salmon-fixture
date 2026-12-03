@@ -14,7 +14,7 @@ def slugify(text: str) -> str:
     'hello-world'
     """
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower())
-    return slug.lstrip("-")
+    return slug.strip("-")
 
 
 def parse_duration(text: str) -> int:
