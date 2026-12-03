@@ -16,6 +16,11 @@ def test_parse_duration_single_unit(text, seconds):
     assert parse_duration(text) == seconds
 
 
+@pytest.mark.parametrize("text, seconds", [("1h30m", 5400), ("2h15m30s", 8130)])
+def test_parse_duration_compound(text, seconds):
+    assert parse_duration(text) == seconds
+
+
 def test_parse_duration_rejects_text():
     with pytest.raises(ValueError):
         parse_duration("soon")
