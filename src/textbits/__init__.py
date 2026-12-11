@@ -7,7 +7,7 @@ __all__ = ["slugify", "parse_duration", "word_count"]
 _UNITS = {"h": 3600, "m": 60, "s": 1}
 
 
-def slugify(text: str, max_length: int = 0) -> str:
+def slugify(text: str, max_length: int | None = None) -> str:
     """Turn text into a lowercase slug of letters, digits and hyphens,
     cut to max_length characters.
 
@@ -15,7 +15,9 @@ def slugify(text: str, max_length: int = 0) -> str:
     'hello-world'
     """
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return slug[:max_length]
+    if max_length is not None:
+        slug = slug[:max_length].rstrip("-")
+    return slug
 
 
 def parse_duration(text: str) -> int:

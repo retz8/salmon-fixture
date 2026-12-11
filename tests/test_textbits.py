@@ -15,6 +15,10 @@ def test_slugify_cuts_to_max_length():
     assert slugify("Hello World", max_length=5) == "hello"
 
 
+def test_slugify_cut_drops_trailing_hyphen():
+    assert slugify("Hello World", max_length=6) == "hello"
+
+
 def test_slugify_drops_trailing_punctuation():
     assert slugify("Hello!") == "hello"
 
