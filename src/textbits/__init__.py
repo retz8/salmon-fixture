@@ -1,8 +1,8 @@
-"""Small text helpers: slugs and durations."""
+"""Small text helpers: slugs, durations and word counts."""
 
 import re
 
-__all__ = ["slugify", "parse_duration"]
+__all__ = ["slugify", "parse_duration", "word_count"]
 
 _UNITS = {"h": 3600, "m": 60, "s": 1}
 
@@ -30,3 +30,12 @@ def parse_duration(text: str) -> int:
     for value, unit in parts:
         total += int(value) * _UNITS[unit]
     return total
+
+
+def word_count(text: str) -> int:
+    """Count the words in text.
+
+    >>> word_count("one two three")
+    3
+    """
+    return len(text.split(" "))
