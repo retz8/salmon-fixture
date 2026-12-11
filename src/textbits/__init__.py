@@ -14,7 +14,7 @@ def slugify(text: str, max_length: int = 0) -> str:
     >>> slugify("Hello World")
     'hello-world'
     """
-    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).lstrip("-")
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return slug[:max_length]
 
 

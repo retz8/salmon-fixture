@@ -15,6 +15,10 @@ def test_slugify_cuts_to_max_length():
     assert slugify("Hello World", max_length=5) == "hello"
 
 
+def test_slugify_drops_trailing_punctuation():
+    assert slugify("Hello!") == "hello"
+
+
 @pytest.mark.parametrize("text, seconds", [("90s", 90), ("2h", 7200), ("15m", 900)])
 def test_parse_duration_single_unit(text, seconds):
     assert parse_duration(text) == seconds
