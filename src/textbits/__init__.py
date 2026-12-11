@@ -38,4 +38,4 @@ def word_count(text: str) -> int:
     >>> word_count("one two three")
     3
     """
-    return len(text.split(" "))
+    return len(text.split())
